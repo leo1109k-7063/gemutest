@@ -87,7 +87,7 @@ CREATE FUNCTION public._acx_roll() RETURNS void LANGUAGE plpgsql SECURITY DEFINE
  UPDATE public.acx_holdings hh SET locked=0 WHERE EXISTS(SELECT 1 FROM public.acx_actors act WHERE act.id=hh.actor AND act.kind='human' AND NOT EXISTS(SELECT 1 FROM public.game_profiles gp WHERE gp.id=act.id));
  IF m.session_no<>n THEN
  FOR o IN SELECT id FROM public.acx_orders WHERE state IN ('open','queued') AND session_no<n LOOP PERFORM public._acx_cancel(o.id); END LOOP;
- UPDATE public.acx_stocks SET prev=price; UPDATE public.acx_market SET session_no=n,index_prev=public._acx_index_value(),circuit_used=false,paused_until=NULL WHERE id=1;
+ UPDATE public.acx_stocks SET prev=price WHERE true; UPDATE public.acx_market SET session_no=n,index_prev=public._acx_index_value(),circuit_used=false,paused_until=NULL WHERE id=1;
  END IF;
  IF m.force_mode<>'open' AND mod(public._acx_nowmin()+540,m.cycle)>=m.close_min THEN FOR o IN SELECT id FROM public.acx_orders WHERE state='open' LOOP PERFORM public._acx_cancel(o.id); END LOOP; END IF;
 END $$;
@@ -161,7 +161,7 @@ CREATE FUNCTION public.acx_order(p_token text,p_symbol text,p_side text,p_kind t
 END $$;
 CREATE FUNCTION public.acx_cancel(p_token text,p_order bigint) RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,public AS $$ DECLARE v uuid:=public._gemu_bank_user(p_token); BEGIN PERFORM pg_advisory_xact_lock(691210,1); IF NOT EXISTS(SELECT 1 FROM public.acx_orders WHERE id=p_order AND actor=v) THEN RAISE EXCEPTION 'ACX_AUTH'; END IF; PERFORM public._acx_cancel(p_order); RETURN '{"ok":true}'; END $$;
 ALTER TABLE public.acx_stocks ADD COLUMN ipo_left bigint NOT NULL DEFAULT 0 CHECK(ipo_left>=0);
-UPDATE public.acx_stocks SET ipo_left=issued*5/100;
+UPDATE public.acx_stocks SET ipo_left=issued*5/100 WHERE true;
 -- 발행사의 초기 공개매수 물량에 한해 실제 체결 수량 감소.
 CREATE FUNCTION public._acx_ipo_fill() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,public AS $$ BEGIN
  IF NEW.seller=public._acx_issuer(NEW.symbol) THEN UPDATE public.acx_stocks SET ipo_left=greatest(0,ipo_left-NEW.qty) WHERE symbol=NEW.symbol; END IF; RETURN NEW;
@@ -303,7 +303,7 @@ BEGIN
  UPDATE public.acx_event_runs SET remaining=greatest(0,remaining-m.tick_minutes) WHERE remaining>0;
  -- 거래가 없는 분은 직전 체결가로 0 거래량 캔들을 유지.
  FOR s IN SELECT symbol,price FROM public.acx_stocks WHERE listed LOOP PERFORM public._acx_candle(s.symbol,s.price,0,curtime); END LOOP;
- INSERT INTO public.acx_index VALUES(date_trunc('minute',curtime),public._acx_index_value()) ON CONFLICT(bucket) DO UPDATE SET value=excluded.value;
+ INSERT INTO public.acx_index(bucket,value) VALUES(date_trunc('minute',curtime),public._acx_index_value()) ON CONFLICT ON CONSTRAINT acx_index_pkey DO UPDATE SET value=excluded.value;
  IF mod(public._acx_nowmin(),60)=10 THEN DELETE FROM public.acx_candles WHERE period=1 AND bucket<curtime-interval '30 days'; DELETE FROM public.acx_candles WHERE period=5 AND bucket<curtime-interval '180 days'; DELETE FROM public.acx_index WHERE bucket<curtime-interval '90 days'; DELETE FROM public.acx_activity WHERE bucket<curtime-interval '90 days'; END IF;
  RETURN jsonb_build_object('ok',true,'trades',trades,'index',public._acx_index_value());
 END $$;
