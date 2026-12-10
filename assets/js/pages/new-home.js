@@ -1,3 +1,4 @@
+import {getCash,money,ping,track} from '../acx-api.js?v=70merge';
 import { testerStatus } from '../tester-api.js?v=63';
 import {
   registerAccount,
@@ -69,7 +70,9 @@ async function render() {
   $('coins').textContent = '조회 중…';
   getCashStats(profile.nickname).then(stats => {
     if (getSession()?.id !== profile.id) return;
-    $('coins').textContent = formatCoins(stats.coins);
+    $('coins').textContent = formatCoins(stats.coins)+'코인';
+    getCash().then(x=>{if(getSession()?.id===profile.id)$('coins').textContent=money(x.cash_silver);}).catch(()=>{});
+    ping('login');
   }).catch(() => { if (getSession()?.id === profile.id) $('coins').textContent = '조회 실패'; });
   $('game-xp').textContent = Number(profile.xp || 0);
 
@@ -230,3 +233,5 @@ $('closeDeveloperPanel').addEventListener('click', () => {
 $('suggestionButton').addEventListener('click', () => location.href = 'suggestions.html');
 
 window.addEventListener('pageshow', event => { if (event.persisted) render(); });
+
+track('login');

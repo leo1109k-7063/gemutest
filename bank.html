@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="assets/css/bank.css?v=2">
 </head>
 <body>
-<header class="bank-header"><div><a href="index.html" aria-label="아케이드 홈" class="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><strong>아케이드 <span>은행</span></strong></div><a class="top-link" href="me.html">마이페이지</a></header>
+<header class="bank-header"><div><a href="index.html" aria-label="아케이드 홈" class="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><strong>아케이드 <span>은행</span></strong></div><nav><a class="top-link" href="stock.html">증권</a> · <a class="top-link" href="me.html">마이페이지</a></nav></header>
 <main class="bank-main">
   <div class="intro"><p class="eyebrow">나의 금융 생활</p><h1>은행</h1><p class="muted">모으고, 보내고, 필요할 때 꺼내 쓰세요.</p></div>
   <section id="loading" class="surface" role="status">통장 정보를 불러오는 중…</section>
@@ -16,22 +16,22 @@
   <div id="dashboard" hidden>
     <section class="account surface" aria-labelledby="account-title">
       <div class="account-head"><div class="bank-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="7" y="14" width="34" height="26" rx="8" fill="white" opacity=".97"/><path d="M11 20h26M16 29h9" stroke="#3182f6" stroke-width="3.5" stroke-linecap="round"/><path d="M31 8l5 5-5 5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h2 id="account-title">아케이드 통장</h2><p id="account-owner" class="muted">나의 통장 · 1개</p></div><button class="icon-button" id="refresh" type="button" aria-label="잔액 새로고침" title="새로고침"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 5v6h-6"/></svg></button></div>
-      <p class="balance-label">통장 잔고</p><div class="balance"><span id="balance">—</span> <span class="unit">코인</span></div>
+      <p class="balance-label">통장 잔고</p><div class="balance"><span id="balance">—</span></div>
       <div class="actions"><button class="secondary" data-action="deposit" type="button">입금</button><button class="secondary" data-action="withdraw" type="button">출금</button><button class="primary" data-action="send" type="button">송금</button></div>
-      <div class="cash-row"><span>보유 현금</span><strong><span id="cash">—</span> 코인</strong></div>
+      <div class="cash-row"><span>보유 현금</span><strong><span id="cash">—</span></strong></div>
     </section>
     <section class="interest surface"><div class="interest-icon" aria-hidden="true">%</div><div><p class="eyebrow">매일 쌓이는 이자</p><h2 id="deposit-rate">하루 —</h2><p class="muted">하루가 지나면 이자가 쌓여요.<br>한국 시간 자정 기준 · 소수점 이자는 이월</p><p id="interest-estimate" class="interest-estimate"></p><p id="next-rate" class="muted" hidden></p></div></section>
     <section class="surface loan" aria-labelledby="loan-title">
       <div class="section-head"><div><p class="eyebrow">필요할 때 이용하는 대출</p><h2 id="loan-title">아케이드 대출</h2></div><span class="interest-icon" aria-hidden="true">↗</span></div>
-      <p class="balance-label">갚아야 할 금액 (전액 상환 기준)</p><div class="balance"><span id="loan-payoff">—</span> <span class="unit">코인</span></div>
+      <p class="balance-label">갚아야 할 금액 (전액 상환 기준)</p><div class="balance"><span id="loan-payoff">—</span></div>
       <p id="loan-details" class="muted"></p><div class="loan-info"><span>일 대출 이자율</span><strong id="loan-rate">—</strong></div><div class="loan-info"><span>추가 대출 가능</span><strong id="loan-available">—</strong></div>
       <div class="loan-actions"><button class="primary" data-action="loan" type="button">대출받기</button><button class="secondary" data-action="repay" type="button">상환하기</button></div>
-      <p class="muted">현금으로 지급·상환 · 계정당 1,000코인 한도<br>매일 이자 누적 · 전액 상환 시 미지급 소수 이자는 1코인 단위로 올림</p>
+      <p class="muted">현금으로 지급·상환 · 계정당 1,000코인 한도<br>매일 이자 누적 · 전액 상환 시 미지급 소수 이자는 1실버 단위로 올림</p>
     </section>
     <section class="surface history" aria-labelledby="history-title"><div class="section-head"><h2 id="history-title">거래 내역</h2><span class="muted">최근 50건</span></div><div id="history-list"></div></section>
     <p class="footnote">게임 내 가상 코인 전용 은행입니다. 실제 돈과 교환할 수 없어요.<br>상점 결제는 보유 현금으로만 가능합니다.</p>
   </div>
 </main>
-<dialog id="transaction" aria-labelledby="transaction-title"><form id="move-form"><div class="dialog-head"><h2 id="transaction-title">입금</h2><button type="button" id="close-dialog" class="icon-button" aria-label="닫기">×</button></div><p id="transaction-desc" class="muted"></p><div id="recipient-section" hidden><label for="recipient-query">받는 사람 닉네임</label><div class="search-row"><input id="recipient-query" maxlength="16" placeholder="닉네임 검색" autocomplete="off"><button id="search" type="button" class="secondary">검색</button></div><div class="directory-head"><span id="directory-label">전체 계정</span><button id="show-all" class="text-button" type="button">전체 보기</button></div><div id="search-results" role="group" aria-label="송금 가능한 계정 목록" tabindex="0"></div><button id="load-more" type="button" class="secondary more-button" hidden>더 보기</button><p id="directory-status" class="muted" role="status"></p><p id="selected-recipient" class="selected" hidden></p></div><label for="amount">금액 (코인)</label><div class="amount-row"><input id="amount" type="text" inputmode="numeric" pattern="[0-9]+" maxlength="10" placeholder="0" required autocomplete="off"><button id="max-amount" type="button" class="secondary">전액</button></div><p id="available" class="muted"></p><p id="move-status" role="status" aria-live="polite" class="status" hidden></p><button class="primary" id="submit-move" type="submit">확인</button></form></dialog>
-<script type="module" src="assets/js/pages/bank.js?v=2"></script>
+<dialog id="transaction" aria-labelledby="transaction-title"><form id="move-form"><div class="dialog-head"><h2 id="transaction-title">입금</h2><button type="button" id="close-dialog" class="icon-button" aria-label="닫기">×</button></div><p id="transaction-desc" class="muted"></p><div id="recipient-section" hidden><label for="recipient-query">받는 사람 닉네임</label><div class="search-row"><input id="recipient-query" maxlength="16" placeholder="닉네임 검색" autocomplete="off"><button id="search" type="button" class="secondary">검색</button></div><div class="directory-head"><span id="directory-label">전체 계정</span><button id="show-all" class="text-button" type="button">전체 보기</button></div><div id="search-results" role="group" aria-label="송금 가능한 계정 목록" tabindex="0"></div><button id="load-more" type="button" class="secondary more-button" hidden>더 보기</button><p id="directory-status" class="muted" role="status"></p><p id="selected-recipient" class="selected" hidden></p></div><label for="amount">금액 (코인, 0.001 = 1실버)</label><div class="amount-row"><input id="amount" type="text" inputmode="decimal" maxlength="14" placeholder="0" required autocomplete="off"><button id="max-amount" type="button" class="secondary">전액</button></div><p id="available" class="muted"></p><p id="move-status" role="status" aria-live="polite" class="status" hidden></p><button class="primary" id="submit-move" type="submit">확인</button></form></dialog>
+<script type="module" src="assets/js/pages/bank.js?v=70merge"></script>
 </body></html>

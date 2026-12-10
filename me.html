@@ -96,7 +96,7 @@
             <small class="small-note">현금 + 통장 잔고 · 현금 기록 보기</small>
           </button>
 
-          <p id="bank-total-note" class="small-note" style="grid-column:1/-1;margin:0" role="status"></p>
+          <p id="acx-me" class="small-note" style="grid-column:1/-1;margin:0"></p><p id="bank-total-note" class="small-note" style="grid-column:1/-1;margin:0" role="status"></p>
           <div class="stat">
             <span>누적 경험치</span>
             <strong><span id="exp-stat">0</span> XP</strong>
@@ -160,6 +160,7 @@
 
 <script type="module">
   import { avatarSVG, normalize, react } from './assets/js/avatar.js';
+  import {coinMoney,money,view} from './assets/js/acx-api.js?v=70merge';
   import { getBankState, getBankToken, formatCoins } from './assets/js/game-api.js?v=20261208bank1';
   import { DEFAULTS } from './assets/js/avatar-parts.js';
 
@@ -288,8 +289,9 @@
     try {
       if (!getBankToken()) throw new Error('BANK_AUTH_REQUIRED');
       const state = await getBankState();
-      $('coins').textContent = formatCoins(state.total);
-      note.textContent = `현금 ${formatCoins(state.cash)} · 예금 ${formatCoins(state.balance)} 코인` + (state.loan_payoff != null ? ` · 상환할 대출 ${formatCoins(state.loan_payoff)} 코인 (전체 코인에서 미차감)` : "");
+      $('coins').textContent = coinMoney(state.total);
+      try {const stock=await view('HSEX',1);const val=stock.holdings.reduce((a,h)=>a+BigInt(h.value),0n);const reserved=BigInt(stock.reserved||0);const el=document.getElementById('acx-me');el.textContent='주식 평가액 '+money(val)+' · 주문 확보금 '+money(reserved)+' · 순자산 '+money(BigInt(state.cash_silver)+BigInt(state.balance_silver)+val+reserved-BigInt(Math.round(Number(state.loan_payoff)*1000)));} catch {}
+      note.textContent = `현금 ${coinMoney(state.cash)} · 예금 ${coinMoney(state.balance)}` + (state.loan_payoff != null ? ` · 상환할 대출 ${coinMoney(state.loan_payoff)} (전체 코인에서 미차감)` : "");
     } catch (error) {
       $('coins').textContent = '—';
       note.textContent = '전체 잔액을 조회하려면 ';
