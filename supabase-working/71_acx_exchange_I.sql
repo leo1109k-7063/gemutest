@@ -304,7 +304,7 @@ BEGIN
  -- 거래가 없는 분은 직전 체결가로 0 거래량 캔들을 유지.
  FOR s IN SELECT symbol,price FROM public.acx_stocks WHERE listed LOOP PERFORM public._acx_candle(s.symbol,s.price,0,curtime); END LOOP;
  INSERT INTO public.acx_index(bucket,value) VALUES(date_trunc('minute',curtime),public._acx_index_value()) ON CONFLICT ON CONSTRAINT acx_index_pkey DO UPDATE SET value=excluded.value;
- IF mod(public._acx_nowmin(),60)=10 THEN DELETE FROM public.acx_candles WHERE period=1 AND bucket<curtime-interval '30 days'; DELETE FROM public.acx_candles WHERE period=5 AND bucket<curtime-interval '180 days'; DELETE FROM public.acx_index WHERE bucket<curtime-interval '90 days'; DELETE FROM public.acx_activity WHERE bucket<curtime-interval '90 days'; END IF;
+ IF mod(public._acx_nowmin(),60)=10 THEN DELETE FROM public.acx_candles x_c WHERE x_c.period=1 AND x_c.bucket<curtime-interval '30 days'; DELETE FROM public.acx_candles x_c WHERE x_c.period=5 AND x_c.bucket<curtime-interval '180 days'; DELETE FROM public.acx_index x_i WHERE x_i.bucket<curtime-interval '90 days'; DELETE FROM public.acx_activity x_a WHERE x_a.bucket<curtime-interval '90 days'; END IF;
  RETURN jsonb_build_object('ok',true,'trades',trades,'index',public._acx_index_value());
 END $$;
 CREATE FUNCTION public.acx_view(p_token text,p_symbol text DEFAULT 'HSEX',p_period int DEFAULT 1) RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,public AS $$
