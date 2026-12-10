@@ -220,7 +220,7 @@ document.querySelectorAll('.pad button, .mobile-hold').forEach(b=>{let t1,t2;con
   b.addEventListener('pointerdown',e=>{e.preventDefault();go();if('LRD'.includes(a)){t1=setTimeout(()=>{t2=setInterval(go,70)},180)}});['pointerup','pointerleave','pointercancel'].forEach(v=>b.addEventListener(v,stop))});
 
 /* ---- 온라인 (Supabase Realtime Broadcast) ---- */
-const SB_URL='https://idzbckhztsdnzablelaf.supabase.co',SB_KEY='sb_publishable_PHyvEyFmkYgaAHdHOh1RCw_kwB7FLRo',myId=Math.random().toString(36).slice(2,8);let sb;
+const SB_URL='https://szyrxopsumpdzqumqifc.supabase.co',SB_KEY='sb_publishable_V9HumZp9ZNksAoeN93Vuag_bP1DAAQF',myId=Math.random().toString(36).slice(2,8);let sb;
 async function getSB(){if(!sb){const{createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm');sb=createClient(SB_URL,SB_KEY,{realtime:{params:{eventsPerSecond:20}}})}return sb}
 function leaveNet(){if(net){clearTimeout(net.hi);clearTimeout(net.to);try{net.tx({k:'bye'});sb.removeChannel(net.ch)}catch{}net=null}if(lob){try{sb.removeChannel(lob)}catch{}lob=null}}
 function wait(msg){view('game');$('opw').style.display='none';ov(`<h2 class="px" style="color:#00f0ff;font-size:.8rem">ONLINE</h2><p>${msg}</p><button class="btn sec" id="cn">취소</button>`,[['cn',toMenu]])}

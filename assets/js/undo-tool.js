@@ -1,8 +1,8 @@
 /* 공용 무르기 도구: 체스 · 고누 · 오목 솔리테어 */
 (function(){
   'use strict';
-  const URL = 'https://idzbckhztsdnzablelaf.supabase.co';
-  const KEY = 'sb_publishable_PHyvEyFmkYgaAHdHOh1RCw_kwB7FLRo';
+  const URL = 'https://szyrxopsumpdzqumqifc.supabase.co';
+  const KEY = 'sb_publishable_V9HumZp9ZNksAoeN93Vuag_bP1DAAQF';
   const profile = () => {
     try { const p=JSON.parse(localStorage.getItem('arcade-profile')||'null');
       return p?.authVersion===2 && p?.id ? p : null; } catch { return null; }

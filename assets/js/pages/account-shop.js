@@ -33,10 +33,10 @@ if (
 }
 
 const SUPABASE_URL =
-  'https://idzbckhztsdnzablelaf.supabase.co';
+  'https://szyrxopsumpdzqumqifc.supabase.co';
 
 const SUPABASE_KEY =
-  'sb_publishable_PHyvEyFmkYgaAHdHOh1RCw_kwB7FLRo';
+  'sb_publishable_V9HumZp9ZNksAoeN93Vuag_bP1DAAQF';
 
 let shop = null;
 let wearing = null;
