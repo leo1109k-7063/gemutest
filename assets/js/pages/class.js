@@ -1,3 +1,4 @@
+import '../gemutest-storage.js';
 // 반 페이지: [개인 학습지] [모둠활동] 탭. 모둠활동은 오늘 보드(패들렛 + 시뮬레이션), 우리 모둠 제출(모둠원 캐릭터), 모둠 현황
 // 학생 기기가 느리고 와이파이가 약해서: 패들렛은 [패들렛 열기]를 눌러야 불러오고,
 // 갱신이 실패하면 마지막 화면을 그대로 두고 '연결 확인 중'만 띄운다
@@ -23,7 +24,7 @@ const titleText = `${GRADE}학년 ${classId}반`;
 $('title').textContent = titleText;
 document.title = titleText;
 $('me-link').href = `me.html?c=${classId}`;
-try { localStorage.setItem('lastClass', String(classId)); } catch {}
+try { GTS.local.setItem('lastClass', String(classId)); } catch {}
 
 const isHttp = (u) => typeof u === 'string' && /^https?:\/\//i.test(u);
 
@@ -312,9 +313,9 @@ async function onSubmit(btn) {
    오늘 차시에 학습지가 없으면 탭 없이 모둠활동만 */
 
 const store = {
-  get(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch { return null; } },
-  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
-  del(k) { try { localStorage.removeItem(k); } catch {} },
+  get(k) { try { return JSON.parse(GTS.local.getItem(k) || 'null'); } catch { return null; } },
+  set(k, v) { try { GTS.local.setItem(k, JSON.stringify(v)); } catch {} },
+  del(k) { try { GTS.local.removeItem(k); } catch {} },
 };
 
 let tab = store.get('classTab') === 'group' ? 'group' : 'sheet';
@@ -441,7 +442,7 @@ function noteFirsts(meta, boardId) {
   fresh.forEach((f) => toast(`첫 답 인정!${f.slide ? ` ${f.slide}쪽` : ''}${f.xp || f.coins ? ` +${f.xp} XP · +${f.coins}코인` : ''}`, 'ok'));
   const lv = meta.level;
   let had = 0;
-  try { had = Number(localStorage.getItem(`lv-${login.class_id}-${login.number}`)) || 0; } catch {}
+  try { had = Number(GTS.local.getItem(`lv-${login.class_id}-${login.number}`)) || 0; } catch {}
   if (lv && had && lv.level > had) showLevelUp(lv.level, lv.total_xp, page?.my_members?.find((m) => m.me)?.avatar);
 }
 
@@ -774,7 +775,7 @@ $('wsdone-ok').addEventListener('click', () => {
 function showLevelUp(lv, total, avatar) {
   if (login) {
     const k = `lv-${login.class_id}-${login.number}`;
-    try { localStorage.setItem(k, String(Math.max(Number(localStorage.getItem(k)) || 0, lv))); } catch {}
+    try { GTS.local.setItem(k, String(Math.max(Number(GTS.local.getItem(k)) || 0, lv))); } catch {}
   }
   $('lvup-n').textContent = lv;
   $('lvup-s').textContent = `누적 ${total} XP 달성`;

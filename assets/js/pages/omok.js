@@ -1,3 +1,4 @@
+import '../gemutest-storage.js';
 // 오목: AI(백, 보통)와 대전. 나는 흑. 이기면 서버가 기보를 다시 두어 확인한 뒤 XP·코인을 준다.
 // 하루 판 수 제한: 첫 돌을 놓을 때 서버에서 판을 받는다(그만두거나 새로고침해도 한 판).
 // 선생님이 켠 반만 할 수 있고, 꺼지면(수업 모드 시작 포함) 판을 막는다. 첫 돌 말고는 대국 중 통신은 하지 않는다.
@@ -13,9 +14,9 @@ bindReactions();
 const $ = (id) => document.getElementById(id);
 const login = readLogin();
 const store = {
-  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
-  set(k, v) { try { localStorage.setItem(k, v); } catch {} },
-  del(k) { try { localStorage.removeItem(k); } catch {} },
+  get(k) { try { return GTS.local.getItem(k); } catch { return null; } },
+  set(k, v) { try { GTS.local.setItem(k, v); } catch {} },
+  del(k) { try { GTS.local.removeItem(k); } catch {} },
 };
 // 보상 받기 전 이긴 판 {game, moves} (와이파이가 끊겨도 날아가지 않게)
 const PENDING = login ? `omok-win-${login.class_id}-${login.number}` : '';

@@ -1,3 +1,4 @@
+import './gemutest-storage.js';
 // 개발자 디버그 — 상대 패·배치 공개 설정
 // 개발자 계정(authVersion 2 + is_developer === true) 이면서, 개발자 센터에서
 // 그 계정의 옵션을 켜 두었을 때만 공개합니다. 일반 계정·비로그인 상태에서는
@@ -59,7 +60,7 @@ export function isDevRevealEnabled(game, profile = getSession()) {
   if (!keys.length) return false;
 
   try {
-    return keys.some(key => localStorage.getItem(key) === 'true');
+    return keys.some(key => GTS.local.getItem(key) === 'true');
   } catch (error) {
     console.error('개발자 디버그 설정을 읽지 못했습니다:', error);
 

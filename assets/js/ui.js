@@ -1,3 +1,4 @@
+import './gemutest-storage.js';
 // 공통 UI: 저사양 감지, 배경 오브, 유리 하이라이트, 아이콘 그리기, 토스트, 카운트업
 
 const root = document.documentElement;
@@ -6,8 +7,8 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---------- 저사양 감지 ---------- */
 // 처음 2초 프레임이 30fps 미만이었던 기기는 localStorage 'lite'='1'로 기억해 다음부터 처음부터 가볍게
 const store = {
-  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
-  set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+  get(k) { try { return GTS.local.getItem(k); } catch { return null; } },
+  set(k, v) { try { GTS.local.setItem(k, v); } catch {} },
 };
 
 export let isLite = (() => {

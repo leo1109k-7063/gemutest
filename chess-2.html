@@ -222,6 +222,7 @@
       .cx-sq.pop > .cx-piece, .cx-modalcard, .cx-pulse { animation: none; }
     }
   </style>
+<script src="assets/js/gemutest-storage.js?v=20261212"></script>
 </head>
 
 <body>
@@ -1170,8 +1171,8 @@ return { Position: Position, moveUci: moveUci, START_FEN: START_FEN, sqName: sqN
 const E = ChessEngine;
 const $ = (id) => document.getElementById(id);
 const store = {
-  get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch { return d; } },
-  set(k, v) { try { localStorage.setItem(k, v); } catch {} }
+  get(k, d) { try { const v = GTS.local.getItem(k); return v === null ? d : v; } catch { return d; } },
+  set(k, v) { try { GTS.local.setItem(k, v); } catch {} }
 };
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 function toast(msg, ms = 2400) {
@@ -1390,7 +1391,7 @@ async function refreshOwnedChessSkins() {
   if (chessSkinRefreshPromise) return chessSkinRefreshPromise;
   chessSkinRefreshPromise = (async () => {
     let profile;
-    try { profile = JSON.parse(localStorage.getItem('arcade-profile') || 'null'); } catch {}
+    try { profile = JSON.parse(GTS.local.getItem('arcade-profile') || 'null'); } catch {}
     if (!profile?.id || profile.authVersion !== 2) {
       ownedChessSkins = new Set(['ink']);
       ChessSkins.apply('ink');
@@ -1527,7 +1528,7 @@ let heloAccountName = '';
 let heloConfigPromise = null;
 let analysisWorker = null;
 function profileNickname() {
-  try { return String(JSON.parse(localStorage.getItem('arcade-profile') || 'null')?.nickname || '').trim(); }
+  try { return String(JSON.parse(GTS.local.getItem('arcade-profile') || 'null')?.nickname || '').trim(); }
   catch { return ''; }
 }
 async function heloRpc(name, payload) {
@@ -1974,7 +1975,7 @@ const Net = (() => {
   const defaultName = () => {
     const saved = store.get('chess-name', '');
     if (saved) return saved;
-    try { const p = JSON.parse(localStorage.getItem('arcade-profile') || 'null'); if (p?.nickname) return String(p.nickname).slice(0, 16); } catch {}
+    try { const p = JSON.parse(GTS.local.getItem('arcade-profile') || 'null'); if (p?.nickname) return String(p.nickname).slice(0, 16); } catch {}
     return '손님' + String(Math.floor(1000 + Math.random() * 9000));
   };
   const myName = () => ($('my-name').value.trim() || defaultName()).slice(0, 16);

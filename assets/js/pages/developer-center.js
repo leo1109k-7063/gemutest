@@ -1,3 +1,4 @@
+import '../gemutest-storage.js';
 import {
   getSession,
   clearSession
@@ -35,7 +36,7 @@ function setStatus(text) {
 function loadSetting(game, profile) {
   try {
     return devRevealKeys(game, profile).some(
-      key => localStorage.getItem(key) === 'true'
+      key => GTS.local.getItem(key) === 'true'
     );
   } catch (error) {
     console.error('디버그 공개 설정을 읽지 못했습니다:', error);
@@ -56,7 +57,7 @@ function saveSetting(game, profile, enabled) {
   const value = enabled ? 'true' : 'false';
 
   keys.forEach(key => {
-    localStorage.setItem(key, value);
+    GTS.local.setItem(key, value);
   });
 }
 

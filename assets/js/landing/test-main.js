@@ -1,3 +1,4 @@
+import '../gemutest-storage.js';
 /* =========================================================
    landing/main.js — 아케이드 · 비행기 착륙시키기 3D
    ========================================================= */
@@ -83,12 +84,12 @@ const app = {
 const flightSettings = $('flight-settings');
 const hudModeKey = 'gemu.landing.hudMode';
 let sceneryOptimization = coarse;
-try {const v=localStorage.getItem('gemu.landing.sceneryOptimization');if(v!==null)sceneryOptimization=v==='on';}catch(_){}
-function applySceneryOptimization(value){sceneryOptimization=value==='on';flightSettings.querySelectorAll('[name="scenery-optimization"]').forEach(r=>r.checked=r.value===value);app.world?.setOptimization(sceneryOptimization);try{localStorage.setItem('gemu.landing.sceneryOptimization',value);}catch(_){}}
+try {const v=GTS.local.getItem('gemu.landing.sceneryOptimization');if(v!==null)sceneryOptimization=v==='on';}catch(_){}
+function applySceneryOptimization(value){sceneryOptimization=value==='on';flightSettings.querySelectorAll('[name="scenery-optimization"]').forEach(r=>r.checked=r.value===value);app.world?.setOptimization(sceneryOptimization);try{GTS.local.setItem('gemu.landing.sceneryOptimization',value);}catch(_){}}
 applySceneryOptimization(sceneryOptimization?'on':'off');
 const graphicsKey = 'gemu.landing.aircraftGraphics';
 let aircraftGraphics=coarse?'economy':'high';
-try { const saved=localStorage.getItem(graphicsKey); if(saved==='high'||saved==='economy')aircraftGraphics=saved; } catch (_) {}
+try { const saved=GTS.local.getItem(graphicsKey); if(saved==='high'||saved==='economy')aircraftGraphics=saved; } catch (_) {}
 function syncGraphicsChoice(){flightSettings.querySelectorAll('[name="aircraft-graphics"]').forEach(r=>r.checked=r.value===aircraftGraphics);}
 syncGraphicsChoice();
 function applyAircraftGraphics(mode){
@@ -117,27 +118,27 @@ function applyAircraftGraphics(mode){
     }
   }
   aircraftGraphics=selected;syncGraphicsChoice();
-  try{localStorage.setItem(graphicsKey,selected);}catch(_){}
+  try{GTS.local.setItem(graphicsKey,selected);}catch(_){}
 }
 function applyHudMode(mode) {
   const selected = mode === 'instruments' ? 'instruments' : 'classic';
   hud.setInstrumentMode(selected);
   flightSettings.querySelectorAll('[name="hud-mode"]').forEach(radio => { radio.checked = radio.value === selected; });
   $('menu-hud-mode').textContent = selected === 'instruments' ? '확대 계기판식' : '기존 표시';
-  try { localStorage.setItem(hudModeKey, selected); } catch (_) { /* 저장 제한 환경에서도 현재 선택은 유지 */ }
+  try { GTS.local.setItem(hudModeKey, selected); } catch (_) { /* 저장 제한 환경에서도 현재 선택은 유지 */ }
 }
 let initialHudMode = 'classic';
-try { initialHudMode = localStorage.getItem(hudModeKey) || 'classic'; } catch (_) {}
+try { initialHudMode = GTS.local.getItem(hudModeKey) || 'classic'; } catch (_) {}
 applyHudMode(initialHudMode);
 let bankLimit = false, throttleMode = 'buttons';
-try { bankLimit = localStorage.getItem('gemu.landing.bankLimit') === 'on'; throttleMode = localStorage.getItem('gemu.landing.throttleMode') === 'slider' ? 'slider' : 'buttons'; } catch (_) {}
+try { bankLimit = GTS.local.getItem('gemu.landing.bankLimit') === 'on'; throttleMode = GTS.local.getItem('gemu.landing.throttleMode') === 'slider' ? 'slider' : 'buttons'; } catch (_) {}
 function applyControlSettings() {
   input.releaseAll();
   document.body.dataset.throttleMode = throttleMode;
   if (app.sim) app.sim.bankLimit = bankLimit;
   flightSettings.querySelectorAll('[name="bank-limit"]').forEach(r => r.checked = r.value === (bankLimit ? 'on' : 'off'));
   flightSettings.querySelectorAll('[name="throttle-mode"]').forEach(r => r.checked = r.value === throttleMode);
-  try { localStorage.setItem('gemu.landing.bankLimit', bankLimit ? 'on' : 'off'); localStorage.setItem('gemu.landing.throttleMode', throttleMode); } catch (_) {}
+  try { GTS.local.setItem('gemu.landing.bankLimit', bankLimit ? 'on' : 'off'); GTS.local.setItem('gemu.landing.throttleMode', throttleMode); } catch (_) {}
 }
 applyControlSettings();
 function openFlightSettings() {

@@ -1,9 +1,10 @@
+import './gemutest-storage.js';
 /* Local, reviewable bounded HElo training. One device + origin only. */
 export const KEY='gemu-chess-ai-training-v1';
 export const LEVELS=[100,200,300,400,500,600,700,800,900,1000];
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
-export function loadTraining(){try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x?.schema===1)return x;}catch{}return {schema:1,enabled:false,published:false,revision:0,offsets:Object.fromEntries(LEVELS.map(l=>[l,0])),book:{},history:[],feedback:[]};}
-export function saveTraining(x){localStorage.setItem(KEY,JSON.stringify(x));return x;}
+export function loadTraining(){try{const x=JSON.parse(GTS.local.getItem(KEY)||'null');if(x?.schema===1)return x;}catch{}return {schema:1,enabled:false,published:false,revision:0,offsets:Object.fromEntries(LEVELS.map(l=>[l,0])),book:{},history:[],feedback:[]};}
+export function saveTraining(x){GTS.local.setItem(KEY,JSON.stringify(x));return x;}
 export function addFeedback(level,decision,metadata={}){
  if(!LEVELS.includes(Number(level)) || ![-1,0,1].includes(decision))throw Error('평가값 오류');
  const x=loadTraining(),before={...x.offsets};

@@ -1,3 +1,4 @@
+import '../gemutest-storage.js';
 import {
   readSet,
   isJoker,
@@ -55,7 +56,7 @@ function canRevealCpuHand() {
 
   const accountId = profile.id ?? profile.nickname ?? '';
 
-  return localStorage.getItem(
+  return GTS.local.getItem(
     CPU_HAND_SETTING_PREFIX + String(accountId)
   ) === 'true';
 }

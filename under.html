@@ -19,7 +19,8 @@ h2{margin:4px 0 12px;color:#ffd66b}input,button{font:inherit;color:#f4edda;backg
 #tools button{font-size:10px;padding:6px}
 @media (orientation:landscape){header{height:22px;font-size:17px}#app{padding:3px;gap:3px}#hud{min-height:25px}#bottom{min-height:94px}.stick{width:86px;height:86px}.knob{width:36px;height:36px}#attack{width:76px;height:76px}}
 @media (max-height:430px){header{height:19px;font-size:16px}#bottom{min-height:78px}.stick{width:72px;height:72px}.knob{width:30px;height:30px}#attack{width:65px;height:65px}#hud{font-size:10px;padding:3px}}
-</style></head><body><main id="app">
+</style><script src="assets/js/gemutest-storage.js?v=20261212"></script>
+</head><body><main id="app">
 <header>지하세계</header>
 <section id="auth">
 <h2 id="authTitle">로그인</h2><div id="loginForm"><input id="loginId" placeholder="계정 이름"><input id="loginPw" type="password" placeholder="비밀번호"><button id="loginBtn" style="width:100%">로그인</button><button id="showSignup" style="width:100%">회원가입</button></div>
@@ -33,10 +34,10 @@ h2{margin:4px 0 12px;color:#ffd66b}input,button{font:inherit;color:#f4edda;backg
 <script>
 (()=>{
 const $=id=>document.getElementById(id),cv=$('view'),g=cv.getContext('2d'),KEY='underworld_v2';
-let db=JSON.parse(localStorage.getItem(KEY)||'{}'),user=null,S=null,zone='world',map=[],enemies=[],boss=null,portal=null,potion=null,projectiles=[],move={x:0,y:0},look={x:0,y:0},yaw=0,last=0,lastAtk=0,statAtFloor=0,stageStartHp=18,gameOn=false,toast='',toastUntil=0;
+let db=JSON.parse(GTS.local.getItem(KEY)||'{}'),user=null,S=null,zone='world',map=[],enemies=[],boss=null,portal=null,potion=null,projectiles=[],move={x:0,y:0},look={x:0,y:0},yaw=0,last=0,lastAtk=0,statAtFloor=0,stageStartHp=18,gameOn=false,toast='',toastUntil=0;
 const jobs={warrior:{name:'검사',damage:3,cool:100,range:1.5,kind:'slash'},archer:{name:'궁수',damage:3,cool:400,range:8,kind:'arrow'},mage:{name:'법사',damage:4,cool:500,range:4,kind:'fire'}};
 const floors=[null,{n:5,boss:'핏빛 기사',hp:20,dmg:4,cool:700,range:1.7,kind:'blade',color:'#b94c59'},{n:7,boss:'서리 마녀',hp:24,dmg:5,cool:600,range:5,kind:'ice',color:'#64c5e8'},{n:10,boss:'심연의 군주',hp:28,dmg:6,cool:500,range:8,kind:'spear',color:'#b77be8'}];
-function save(){if(user){db[user.id]={pw:user.pw||db[user.id]?.pw,data:S};localStorage.setItem(KEY,JSON.stringify(db));}}
+function save(){if(user){db[user.id]={pw:user.pw||db[user.id]?.pw,data:S};GTS.local.setItem(KEY,JSON.stringify(db));}}
 function showScreen(id){['auth','classes','ending'].forEach(x=>$(x).classList.toggle('hidden',x!==id));let play=id==='play';['hud','view','bottom'].forEach(x=>$(x).classList.toggle('hidden',!play));}
 function say(t){toast=t;toastUntil=performance.now()+2600;}
 function newSave(name){return{name,job:null,floor:1,hp:18,maxHp:18,stat:0,bonus:0,cleared:[],x:8.5,y:8.5,yaw:0};}

@@ -1,3 +1,4 @@
+import '../gemutest-storage.js';
 // 모둠 편성 (교사, 프로젝터): 반의 오늘 보드에 그날 모둠을 정한다
 // 결석/조퇴는 빼고, 함께 묶은 학생(모둠 선택권)은 같은 모둠에 둔 채 무작위로 나눈다
 import { CLASSES } from '../config.js';
@@ -29,8 +30,8 @@ let saved = null;        // 저장된 편성 [[번호...], ...]
 let locked = false;      // 제출이 시작됐거나 발표한 보드
 
 const store = {
-  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
-  set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+  get(k) { try { return GTS.local.getItem(k); } catch { return null; } },
+  set(k, v) { try { GTS.local.setItem(k, v); } catch {} },
 };
 
 const clusterOf = (n) => clusters.findIndex((c) => c.includes(n));

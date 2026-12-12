@@ -1,3 +1,4 @@
+import '../gemutest-storage.js';
 import { getSession, getBankToken } from '../game-api.js';
 import {
   avatarSVG,
@@ -365,7 +366,7 @@ $('action').addEventListener(
       // 화면에 표시되는 코인 값 동기화
       profile.coins = shop.coins;
 
-      localStorage.setItem(
+      GTS.local.setItem(
         'arcade-profile',
         JSON.stringify(profile)
       );
@@ -501,7 +502,7 @@ $('chess-shop-items').addEventListener('click', async event => {
     shop.coins = Number(bought.coins);
     $('coins').textContent = shop.coins;
     profile.coins = shop.coins;
-    localStorage.setItem('arcade-profile', JSON.stringify(profile));
+    GTS.local.setItem('arcade-profile', JSON.stringify(profile));
     $('chess-shop-status').textContent = `${item.name} 구매 완료! 체스 게임에서 선택해 보세요.`;
   } catch (error) {
     $('chess-shop-status').textContent = `구매 실패: ${error.message}`;
@@ -605,7 +606,7 @@ $('card-shop-items').addEventListener('click', async event => {
     shop.coins = Number(bought.coins);
     $('coins').textContent = shop.coins;
     profile.coins = shop.coins;
-    localStorage.setItem('arcade-profile', JSON.stringify(profile));
+    GTS.local.setItem('arcade-profile', JSON.stringify(profile));
     applyCardSkin(item.id, { persist: true, profileId: profile.id });
     $('card-shop-status').textContent = `${item.name} 구매 완료! 바로 착용했어요.`;
   } catch (error) {
@@ -732,7 +733,7 @@ $('aircraft-shop-items').addEventListener('click', async event => {
     aircraftShopData.coins = Number(bought.coins);
     if (shop) { shop.coins = Number(bought.coins); $('coins').textContent = shop.coins; }
     profile.coins = Number(bought.coins);
-    localStorage.setItem('arcade-profile', JSON.stringify(profile));
+    GTS.local.setItem('arcade-profile', JSON.stringify(profile));
     $('aircraft-shop-status').textContent = `${item.name} 구매 완료! 비행기 착륙시키기 3D에서 선택해 보세요.`;
   } catch (error) {
     $('aircraft-shop-status').textContent = `구매 실패: ${error.message}`;

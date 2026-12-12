@@ -85,6 +85,7 @@ input{flex:1;min-width:110px;padding:11px;border:2px solid var(--bd);border-radi
   #ov .btn{width:min(130px,100%);min-width:0;padding:7px 3px}
 }
 </style>
+<script src="assets/js/gemutest-storage.js?v=20261212"></script>
 </head>
 <body>
 <main class="wrap">
@@ -178,8 +179,8 @@ function mini(cv,ts,dim){const x=cv.getContext('2d');x.clearRect(0,0,cv.width,cv
 const rowsOf=s=>Array.from({length:20},(_,j)=>s.slice(j*W,j*W+W));
 
 let mode,me,opp,ai,net,lob,run=0,last=0,cd=0,paused=false,raf=0,lastTx=0,lastS='',sent=0,lastStart=null,xpMatchId='',xpSoloLevel=1;
-const hiGet=()=>{try{return+localStorage.getItem('tetris-best')||0}catch{return 0}};
-const hiSet=v=>{try{localStorage.setItem('tetris-best',v)}catch{}};
+const hiGet=()=>{try{return+GTS.local.getItem('tetris-best')||0}catch{return 0}};
+const hiSet=v=>{try{GTS.local.setItem('tetris-best',v)}catch{}};
 const view=v=>{$('menu').classList.toggle('hidden',v!='menu');$('game').classList.toggle('hidden',v!='game')};
 function ov(h,btns){const o=$('ov');if(!h){o.classList.add('hidden');return}o.classList.remove('hidden');o.innerHTML=h;(btns||[]).forEach(([id,fn])=>{const b=$(id);if(b)b.onclick=fn})}
 

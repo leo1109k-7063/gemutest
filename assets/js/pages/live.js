@@ -1,3 +1,4 @@
+import '../gemutest-storage.js';
 // 수업 모드 (프로젝터): 수업자료 HTML이 화면 가득, G키로 모둠활동 덮개(모둠·패들렛·순위 발표)를 열고 닫는다
 // live.html?c=<반>&l=<차시>
 // 수업자료 iframe은 한 번 만들면 없애거나 다시 불러오지 않는다(보던 쪽과 시뮬레이션 상태가 남게)
@@ -21,9 +22,9 @@ const code = (params.get('l') || '').trim();
 const REFRESH_MS = 15000;
 
 const store = {
-  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
-  set(k, v) { try { localStorage.setItem(k, v); } catch {} },
-  del(k) { try { localStorage.removeItem(k); } catch {} },
+  get(k) { try { return GTS.local.getItem(k); } catch { return null; } },
+  set(k, v) { try { GTS.local.setItem(k, v); } catch {} },
+  del(k) { try { GTS.local.removeItem(k); } catch {} },
 };
 
 let board = null;

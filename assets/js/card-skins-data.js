@@ -1,3 +1,4 @@
+import './gemutest-storage.js';
 /* =========================================================
    포커 카드 스킨 데이터 (그림자 없음 · 부수 효과 없음)
    ---------------------------------------------------------
@@ -67,10 +68,10 @@ export function isCardSkin(id) {
 export function storedCardSkinId(profileId = null) {
   try {
     if (profileId) {
-      const own = localStorage.getItem(storageKey(profileId));
+      const own = GTS.local.getItem(storageKey(profileId));
       if (own && isCardSkin(own)) return own;
     }
-    const shared = localStorage.getItem(STORAGE_KEY);
+    const shared = GTS.local.getItem(STORAGE_KEY);
     if (shared && isCardSkin(shared)) return shared;
   } catch {}
   return DEFAULT_CARD_SKIN;
@@ -87,8 +88,8 @@ export function applyCardSkin(id, { persist = true, profileId = null } = {}) {
 
   if (persist) {
     try {
-      localStorage.setItem(STORAGE_KEY, skinId);
-      if (profileId) localStorage.setItem(storageKey(profileId), skinId);
+      GTS.local.setItem(STORAGE_KEY, skinId);
+      if (profileId) GTS.local.setItem(storageKey(profileId), skinId);
     } catch {}
   }
   return skinId;

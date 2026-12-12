@@ -658,7 +658,7 @@ addEventListener('error', e => __landingError(e.message + ' @ ' + (e.filename||'
 addEventListener('unhandledrejection', e => __landingError('Promise: ' + (e.reason?.message || e.reason)));
 </script>
 <script type="module">
-try { await import('./assets/js/landing/test-main.js?v=20261210test2'); }
+try { await import('./assets/js/landing/test-main.js?v=20261212gt'); }
 catch(e) { const l=document.getElementById('loading'); l.classList.remove('done'); l.replaceChildren(); const p=document.createElement('p');p.textContent='항공 테스트를 열 수 없습니다. Tester 또는 Developer 권한과 로그인 상태를 확인해 주세요. ('+e.message+')';const a=document.createElement('a');a.href='tester/index.html';a.textContent='테스터 센터로 돌아가기';a.style.color='white';l.append(p,a); }
 </script>
 </body>

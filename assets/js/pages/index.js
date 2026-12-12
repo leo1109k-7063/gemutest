@@ -1,3 +1,4 @@
+import '../gemutest-storage.js';
 // 입구: 로그인(반·번호·코드) → 왼쪽 내 캐릭터, 오른쪽 수업·마이페이지·이번 달 순위
 // 로그인은 로그아웃할 때까지 유지된다(login.js). 코드 없이 수업(패들렛)만 볼 수도 있다.
 import { CLASSES, GRADE } from '../config.js';
@@ -11,8 +12,8 @@ bindReactions();
 
 const $ = (id) => document.getElementById(id);
 const store = {
-  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
-  set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+  get(k) { try { return GTS.local.getItem(k); } catch { return null; } },
+  set(k, v) { try { GTS.local.setItem(k, v); } catch {} },
 };
 
 const ERR = {
@@ -135,7 +136,7 @@ async function showHome(login) {
         : `오늘 ${Math.min(r.today, r.daily)} / ${r.daily}판`;
     }).catch(() => {});
     try {
-      if (me.month_rank) sessionStorage.setItem('me-mark', JSON.stringify({ c: me.class_id, r: me.month_rank, xp: me.month_xp }));
+      if (me.month_rank) GTS.session.setItem('me-mark', JSON.stringify({ c: me.class_id, r: me.month_rank, xp: me.month_xp }));
     } catch {}
   } catch (err) {
     console.error(err);

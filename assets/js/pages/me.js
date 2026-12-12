@@ -1,3 +1,4 @@
+import '../gemutest-storage.js';
 // 마이페이지(로그인 필요): 캐릭터, 레벨 고리, XP 바, 이번 달 순위, 코인, 받은 기록, 닉네임 신청, 꾸미기, 레벨업 연출
 import { initUI, toast, esc, countUp, isLite } from '../ui.js';
 import { getMyPage, requestNickname, saveAvatar } from '../db.js';
@@ -20,8 +21,8 @@ const ERR = {
 };
 
 const store = {
-  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
-  set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+  get(k) { try { return GTS.local.getItem(k); } catch { return null; } },
+  set(k, v) { try { GTS.local.setItem(k, v); } catch {} },
 };
 
 const login = readLogin();
@@ -45,8 +46,8 @@ function open(data) {
   $('me').classList.remove('hidden');
   // 순위표에서 내 줄을 표시하려고 (이 탭에서만)
   try {
-    if (data.month_rank) sessionStorage.setItem('me-mark', JSON.stringify({ c: data.class_id, r: data.month_rank, xp: data.month_xp }));
-    else sessionStorage.removeItem('me-mark');
+    if (data.month_rank) GTS.session.setItem('me-mark', JSON.stringify({ c: data.class_id, r: data.month_rank, xp: data.month_xp }));
+    else GTS.session.removeItem('me-mark');
   } catch {}
 
   renderHero();

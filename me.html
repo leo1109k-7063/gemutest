@@ -45,6 +45,7 @@
     .coin-negative{color:#b42318}
     @media(max-width:680px){.me-layout{grid-template-columns:1fr}.profile-hero{min-height:220px}#avatar-host{width:170px;height:170px}}
   </style>
+<script src="assets/js/gemutest-storage.js?v=20261212"></script>
 </head>
 <body>
 <main class="new-wrap">
@@ -161,7 +162,7 @@
 <script type="module">
   import { avatarSVG, normalize, react } from './assets/js/avatar.js';
   import {coinMoney,money,view} from './assets/js/acx-api.js?v=70merge';
-  import { getBankState, getBankToken, formatCoins } from './assets/js/game-api.js?v=20261208bank1';
+  import { getBankState, getBankToken, formatCoins } from './assets/js/game-api.js?v=20261212gt';
   import { DEFAULTS } from './assets/js/avatar-parts.js';
 
   const $ = id => document.getElementById(id);
@@ -179,7 +180,7 @@
 
   function getProfile() {
     try {
-      return JSON.parse(localStorage.getItem('arcade-profile') || 'null');
+      return JSON.parse(GTS.local.getItem('arcade-profile') || 'null');
     } catch {
       return null;
     }
@@ -277,7 +278,7 @@
     if (statsResponse.ok && stats?.ok) {
       profile.xp = clampXp(stats.xp);
       profile.coins = Number(stats.coins ?? result.coins ?? profile.coins ?? 0);
-      localStorage.setItem('arcade-profile', JSON.stringify(profile));
+      GTS.local.setItem('arcade-profile', JSON.stringify(profile));
 
       renderLevel();
     }

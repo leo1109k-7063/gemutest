@@ -1,3 +1,4 @@
+import './gemutest-storage.js';
 import {
   SUPABASE_URL,
   SUPABASE_ANON_KEY
@@ -56,7 +57,7 @@ function getRegistrationDeviceId() {
   const storageKey = 'gemu-registration-device-id-v1';
 
   try {
-    const existing = localStorage.getItem(storageKey);
+    const existing = GTS.local.getItem(storageKey);
     if (existing && /^[A-Za-z0-9-]{16,80}$/.test(existing)) {
       return existing;
     }
@@ -64,7 +65,7 @@ function getRegistrationDeviceId() {
     const bytes = new Uint8Array(16);
     crypto.getRandomValues(bytes);
     const newId = Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
-    localStorage.setItem(storageKey, newId);
+    GTS.local.setItem(storageKey, newId);
     return newId;
   } catch {
     throw new Error('가입 제한용 브라우저 정보를 저장할 수 없어요. 브라우저 저장소 설정을 확인해 주세요.');
@@ -247,7 +248,7 @@ export const teacherDeleteAccount = (
 export function getSession() {
   try {
     return JSON.parse(
-      localStorage.getItem('arcade-profile') || 'null'
+      GTS.local.getItem('arcade-profile') || 'null'
     );
   } catch {
     return null;
@@ -255,7 +256,7 @@ export function getSession() {
 }
 
 export function saveSession(profile) {
-  localStorage.setItem(
+  GTS.local.setItem(
     'arcade-profile',
     JSON.stringify(profile)
   );
@@ -263,8 +264,8 @@ export function saveSession(profile) {
 
 export function clearSession() {
   const token = getBankToken();
-  localStorage.removeItem('arcade-profile');
-  localStorage.removeItem(BANK_KEY);
+  GTS.local.removeItem('arcade-profile');
+  GTS.local.removeItem(BANK_KEY);
   if (token) rpc('gemu_bank_logout', { p_token: token }).catch(() => {});
 }
 
@@ -352,12 +353,12 @@ export const getShopToolPrices = () =>
 const BANK_KEY = 'gemu-bank-auth-v1';
 export function saveBankToken(id, token) {
   if (id && /^[0-9a-f]{64}$/.test(token || '')) {
-    localStorage.setItem(BANK_KEY, JSON.stringify({ id, token }));
-  } else { localStorage.removeItem(BANK_KEY); }
+    GTS.local.setItem(BANK_KEY, JSON.stringify({ id, token }));
+  } else { GTS.local.removeItem(BANK_KEY); }
 }
 export function getBankToken() {
   try {
-    const a = JSON.parse(localStorage.getItem(BANK_KEY) || 'null');
+    const a = JSON.parse(GTS.local.getItem(BANK_KEY) || 'null');
     return a && a.id === getSession()?.id && /^[0-9a-f]{64}$/.test(a.token) ? a.token : null;
   } catch { return null; }
 }

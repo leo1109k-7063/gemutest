@@ -1,3 +1,4 @@
+import './gemutest-storage.js';
 /* =========================================================
    카드게임 공통 카드 스킨 (솔리테어 · 프리셀 · 원카드 · 블랙잭)
    ---------------------------------------------------------
@@ -34,7 +35,7 @@ function toast(message) {
 
 const profile = (() => {
   try {
-    const p = JSON.parse(localStorage.getItem('arcade-profile') || 'null');
+    const p = JSON.parse(GTS.local.getItem('arcade-profile') || 'null');
     return p?.authVersion === 2 && p?.id ? p : null;
   } catch {
     return null;

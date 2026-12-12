@@ -4,7 +4,7 @@
   const URL = 'https://szyrxopsumpdzqumqifc.supabase.co';
   const KEY = 'sb_publishable_V9HumZp9ZNksAoeN93Vuag_bP1DAAQF';
   const profile = () => {
-    try { const p=JSON.parse(localStorage.getItem('arcade-profile')||'null');
+    try { const p=JSON.parse(GTS.local.getItem('arcade-profile')||'null');
       return p?.authVersion===2 && p?.id ? p : null; } catch { return null; }
   };
   async function rpc(name, data){
@@ -36,7 +36,7 @@
     busy=true;
     try {
       const v=await rpc('buy_undo_tools',{p_profile_id:p.id});
-      p.coins=Number(v.coins);localStorage.setItem('arcade-profile',JSON.stringify(p));
+      p.coins=Number(v.coins);GTS.local.setItem('arcade-profile',JSON.stringify(p));
       return v;
     } finally {busy=false;}
   }

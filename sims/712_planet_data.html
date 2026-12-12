@@ -58,6 +58,7 @@ button:focus-visible{outline:2px solid var(--p);outline-offset:2px}
 text{font-family:"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
 @media (max-width:480px){#plist{grid-template-columns:repeat(4,1fr)}.v1main{flex-direction:column}.card{min-width:0}#v2{flex-direction:column}.tbl{width:auto;flex-direction:row;flex-wrap:wrap}}
 </style>
+<script src="../assets/js/gemutest-storage.js?v=20261212"></script>
 </head>
 <body>
 <div class="bar">
@@ -127,8 +128,8 @@ function lineAt(m,v){if(!MARKS[m].includes(v))return;hit[m].add(v);if(GOAL&&GOAL
 let speed=0.5,active=true;
 const KEY='sim712_v1';
 let st={radius:{},mass:{},groups:{}};
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)st=Object.assign({radius:{},mass:{},groups:{}},s);}catch(e){}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+function load(){try{const s=JSON.parse(GTS.local.getItem(KEY)||'null');if(s)st=Object.assign({radius:{},mass:{},groups:{}},s);}catch(e){}}
+function save(){try{GTS.local.setItem(KEY,JSON.stringify(st));}catch(e){}}
 load();
 /* 그래프는 함께 보는 모션 그래픽: 모든 값을 미리 채운다 */
 const GIVEN=P.map(p=>p.k);

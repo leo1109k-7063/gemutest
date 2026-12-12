@@ -1,3 +1,4 @@
+import '../gemutest-storage.js';
 /* =========================================================
    landing/rewards.js — 코인·XP 지급, 기체 보유/구매 (Supabase RPC 51번)
    ========================================================= */
@@ -7,7 +8,7 @@ const URL_BASE = SUPABASE_URL.replace(/\/$/, '');
 
 export function getProfile() {
   try {
-    const p = JSON.parse(localStorage.getItem('arcade-profile') || 'null');
+    const p = JSON.parse(GTS.local.getItem('arcade-profile') || 'null');
     return p && p.nickname ? p : null;
   } catch { return null; }
 }
@@ -16,7 +17,7 @@ function saveCoins(coins) {
   const p = getProfile();
   if (!p) return;
   p.coins = Number(coins);
-  localStorage.setItem('arcade-profile', JSON.stringify(p));
+  GTS.local.setItem('arcade-profile', JSON.stringify(p));
 }
 
 async function rpc(name, body) {

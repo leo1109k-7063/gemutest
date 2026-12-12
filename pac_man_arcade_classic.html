@@ -94,6 +94,7 @@
         ::-webkit-scrollbar-track { background: #0b0c16; }
         ::-webkit-scrollbar-thumb { background: #282d46; border-radius: 3px; }
     </style>
+<script src="assets/js/gemutest-storage.js?v=20261212"></script>
 </head>
 <body class="flex flex-col min-h-screen antialiased overflow-x-hidden">
 
@@ -301,7 +302,7 @@
 
         async function claimArcadeReward(gameName, rewardType, matchId) {
             let profile;
-            try { profile = JSON.parse(localStorage.getItem('arcade-profile') || 'null'); } catch { profile = null; }
+            try { profile = JSON.parse(GTS.local.getItem('arcade-profile') || 'null'); } catch { profile = null; }
             if (!profile || !profile.nickname) {
                 showArcadeRewardToast('보상을 저장하려면 아케이드에 로그인해 주세요.', true);
                 return false;
@@ -328,7 +329,7 @@
                 if (result.duplicate) return false;
                 profile.coins = Number(result.coins ?? profile.coins ?? 0);
                 profile.xp = Number(result.xp ?? profile.xp ?? 0);
-                localStorage.setItem('arcade-profile', JSON.stringify(profile));
+                GTS.local.setItem('arcade-profile', JSON.stringify(profile));
                 const bits = [];
                 if (Number(result.granted_coins || 0)) bits.push(`🪙 ${result.granted_coins}코인`);
                 if (Number(result.granted_xp || 0)) bits.push(`⭐ ${result.granted_xp} XP`);
@@ -375,7 +376,7 @@
         // Game Engine Variables
         let map = [];
         let score = 0;
-        let highScore = localStorage.getItem('pacman_high_score') || 0;
+        let highScore = GTS.local.getItem('pacman_high_score') || 0;
         let lives = 3;
         let totalPellets = 0;
         let eatenPellets = 0;
@@ -874,7 +875,7 @@
 
             if (score > highScore) {
                 highScore = score;
-                localStorage.setItem('pacman_high_score', highScore);
+                GTS.local.setItem('pacman_high_score', highScore);
             }
             document.getElementById('highScore').innerText = highScore;
 
